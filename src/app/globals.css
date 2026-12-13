@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+:root {
+  --bg-graphite: #141519;
+  --bg-graphite-deep: #111215;
+  --bg-slate: #1C1E24;
+  --border-muted: #2E323B;
+  --surface-cloud: #F8F9FA;
+  --accent-yellow: #FFD60A;
+  --text-light: #F8F9FA;
+  --text-muted-light: #B8BEC8;
+  --text-dark: #1C1E21;
+  --text-muted-dark: #4B525D;
+}
+
+@theme inline {
+  --color-graphite: #141519;
+  --color-slate-graphite: #1C1E24;
+  --color-muted-border: #2E323B;
+  --color-cloud: #F8F9FA;
+  --color-sunshine: #FFD60A;
+
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-plus-jakarta), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scrollbar-color: #2E323B #111215;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: #111215;
+  color: #F8F9FA;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Custom Range Slider Styling */
+input[type="range"].automatea-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background: #2E323B;
+  outline: none;
+  accent-color: #FFD60A;
+  cursor: pointer;
+}
+
+input[type="range"].automatea-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #FFD60A;
+  border: 3px solid #111215;
+  box-shadow: 0 0 0 2px rgba(255, 214, 10, 0.45);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+input[type="range"].automatea-slider::-webkit-slider-thumb:hover,
+input[type="range"].automatea-slider:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 4px rgba(255, 214, 10, 0.65);
+}
+
+input[type="range"].automatea-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #FFD60A;
+  border: 3px solid #111215;
+  box-shadow: 0 0 0 2px rgba(255, 214, 10, 0.45);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+details.automatea-faq > summary {
+  list-style: none;
+}
+
+details.automatea-faq > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Subtle architectural grid texture */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(248, 249, 250, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(248, 249, 250, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-architectural-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(28, 30, 33, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 30, 33, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
