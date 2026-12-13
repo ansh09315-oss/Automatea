@@ -5,8 +5,6 @@ import {
   validateAuditPayload,
 } from "@/lib/validation";
 
-export const runtime = "edge";
-
 const AUDIT_SUCCESS_MESSAGE =
   "Audit triggered! Your 60-second SEO & Speed Report is being generated and sent to your inbox.";
 

@@ -1,7 +1,5 @@
 import { NextResponse } from "next/server";
 import { sendContactEmail } from "@/lib/mailer";
-
-export const runtime = "edge";
 import {
   forwardToWebhook,
   isConfiguredWebhookUrl,

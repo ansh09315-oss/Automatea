@@ -5,8 +5,6 @@ import {
   validateLeadPayload,
 } from "@/lib/validation";
 
-export const runtime = "edge";
-
 function delay(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
