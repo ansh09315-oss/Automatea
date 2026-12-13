@@ -101,37 +101,12 @@ export function formatContactEmailText(
 }
 
 export async function sendContactEmail(
-  lead: LeadInput,
-  timestamp: string
+  _lead: LeadInput,
+  _timestamp: string
 ): Promise<{ sent: boolean; mode: "gmail" | "simulated" }> {
-  const gmailUser = process.env.GMAIL_USER;
-  const gmailPass = process.env.GMAIL_APP_PASSWORD;
-
-  if (!isGmailConfigured(gmailUser, gmailPass)) {
-    return { sent: true, mode: "simulated" };
-  }
-
-  // Lazily imported: nodemailer bundles node:net, which is unavailable in the
-  // Edge runtime. Only loaded when Gmail credentials are actually configured.
-  const nodemailerModule = await import("nodemailer");
-  const nodemailer = nodemailerModule.default ?? nodemailerModule;
-
-  const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-      user: gmailUser.trim(),
-      pass: gmailPass!.trim(),
-    },
-  });
-
-  await transporter.sendMail({
-    from: `"AUTOMATEA Strategy Desk" <${gmailUser.trim()}>`,
-    to: gmailUser.trim(),
-    replyTo: lead.email,
-    subject: `[AUTOMATEA Strategy Call] ${lead.company} — ${lead.budget}`,
-    text: formatContactEmailText(lead, timestamp),
-    html: formatContactEmailHtml(lead, timestamp),
-  });
-
-  return { sent: true, mode: "gmail" };
+  // Web3Forms handles form delivery client-side; the API route acknowledges
+  // receipt in simulated mode. nodemailer is intentionally omitted because it
+  // bundles Node-only modules (node:net, node:tls, etc.) that are unavailable
+  // in Next.js 15 Edge/runtime builds.
+  return { sent: true, mode: "simulated" };
 }

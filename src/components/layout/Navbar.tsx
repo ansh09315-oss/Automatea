@@ -101,7 +101,7 @@ export function Navbar() {
         {/* Left: Clean Executive Wordmark */}
         <Link
           href="/"
-          onNavigate={() => setOpenMenu(null)}
+          onClick={() => setOpenMenu(null)}
           className="inline-flex items-center text-lg font-bold tracking-[0.14em] text-[#F8F9FA] transition-colors hover:text-[#FFD60A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFD60A]"
         >
           <span className="font-display">AUTOMATEA</span>
@@ -150,7 +150,7 @@ export function Navbar() {
                   </span>
                   <Link
                     href="/pricing"
-                    onNavigate={() => setOpenMenu(null)}
+                    onClick={() => setOpenMenu(null)}
                     className="text-xs font-semibold text-[#FFD60A] hover:underline"
                   >
                     Compare All Tiers
@@ -161,7 +161,7 @@ export function Navbar() {
                     <Link
                       key={silo.slug}
                       href={silo.href}
-                      onNavigate={() => setOpenMenu(null)}
+                      onClick={() => setOpenMenu(null)}
                       className="group flex flex-col justify-between rounded-xl border border-[#34383F] bg-[#2A2D32]/65 p-3.5 transition-all hover:border-[#FFD60A]/80 hover:bg-[#2A2D32]"
                     >
                       <div className="flex items-start gap-2.5">
@@ -203,7 +203,7 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                onNavigate={() => setOpenMenu(null)}
+                onClick={() => setOpenMenu(null)}
                 className={cn(
                   "rounded-lg px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD60A]",
                   active
@@ -271,7 +271,7 @@ export function Navbar() {
                   <Link
                     key={silo.slug}
                     href={silo.href}
-                    onNavigate={() => setOpenMenu(null)}
+                    onClick={() => setOpenMenu(null)}
                     className="flex items-center justify-between rounded-xl border border-[#34383F] bg-[#2A2D32] px-3.5 py-2.5 text-sm font-medium text-[#F8F9FA] hover:border-[#FFD60A]"
                   >
                     <span className="flex items-center gap-2">
@@ -292,7 +292,7 @@ export function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  onNavigate={() => setOpenMenu(null)}
+                  onClick={() => setOpenMenu(null)}
                   className={cn(
                     "rounded-lg border px-3.5 py-2.5 text-sm font-medium",
                     pathname === link.href
@@ -307,7 +307,7 @@ export function Navbar() {
 
             <Link
               href="/contact"
-              onNavigate={() => setOpenMenu(null)}
+              onClick={() => setOpenMenu(null)}
               className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#FFD60A] px-4 py-3 text-sm font-bold text-[#1C1E21]"
             >
               <span>Book Strategy Call</span>
