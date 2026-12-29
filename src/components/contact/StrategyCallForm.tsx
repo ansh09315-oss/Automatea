@@ -237,7 +237,7 @@ export function StrategyCallForm() {
       <input
         type="text"
         name="botcheck"
-        value=""
+        defaultValue=""
         autoComplete="off"
         tabIndex={-1}
         aria-hidden="true"
